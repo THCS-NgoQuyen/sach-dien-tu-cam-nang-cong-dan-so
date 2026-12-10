@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#101318">
+  <meta name="description" content="Cẩm Nang Công Dân Số — Sách điện tử lật trang 3D tối ưu cho điện thoại.">
+  <title>Cẩm Nang Công Dân Số</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="images/1.png" type="image/png">
+</head>
+<body>
+  <main id="stage" class="stage" aria-label="Sách điện tử Cẩm Nang Công Dân Số">
+    <div id="book" class="book">
+      <!-- Left spine binding crease -->
+      <div class="book-binding" aria-hidden="true"></div>
+
+      <!-- Base page (static current page, or revealed next page during flip) -->
+      <div id="pageBase" class="page-base">
+        <img id="baseImg" class="page-img" src="images/1.png" alt="Trang 1" draggable="false">
+        <div id="underShadow" class="under-shadow" aria-hidden="true"></div>
+      </div>
+
+      <!-- Dynamic 3D flipping sheet container -->
+      <div id="sheetsContainer" class="sheets-container" aria-hidden="true"></div>
+    </div>
+  </main>
+
+  <script src="flipbook.js"></script>
+</body>
+</html>

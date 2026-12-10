@@ -1,0 +1,207 @@
+/* ==========================================================================
+   MOBILE-FIRST PURE 3D FLIPBOOK — CẨM NANG CÔNG DÂN SỐ
+   Only the book, 2:3 portrait aspect ratio (1024x1536)
+   ========================================================================== */
+
+:root {
+  --bg-gradient: radial-gradient(circle at 50% 45%, #232a35 0%, #101318 78%, #090b0f 100%);
+  --book-shadow: 0 22px 55px rgba(0, 0, 0, 0.78), 0 6px 18px rgba(0, 0, 0, 0.45);
+  --edge-thickness: 8px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--bg-gradient);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:
+    calc(12px + env(safe-area-inset-top))
+    calc(14px + env(safe-area-inset-right))
+    calc(12px + env(safe-area-inset-bottom))
+    calc(14px + env(safe-area-inset-left));
+  perspective: 2000px;
+  overflow: hidden;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.book {
+  position: relative;
+  width: min(92vw, calc(92dvh * 2 / 3));
+  aspect-ratio: 2 / 3;
+  transform-style: preserve-3d;
+  box-shadow: var(--book-shadow);
+  border-radius: 3px 8px 8px 3px;
+  background: #fdfcf7;
+}
+
+/* Stacked paper pages on the right edge */
+.book::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  right: calc(var(--edge-thickness) * -1);
+  width: var(--edge-thickness);
+  background: repeating-linear-gradient(
+    to right,
+    #e7e2d8 0px,
+    #cfc9be 1px,
+    #f3efe7 2px
+  );
+  border-radius: 0 4px 4px 0;
+  box-shadow: 3px 2px 8px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  transition: width 0.25s ease, right 0.25s ease;
+}
+
+/* Subtle left spine binding groove */
+.book-binding {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 24px;
+  border-radius: 3px 0 0 3px;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.42) 0%,
+    rgba(0, 0, 0, 0.16) 28%,
+    rgba(255, 255, 255, 0.14) 48%,
+    rgba(0, 0, 0, 0.08) 68%,
+    transparent 100%
+  );
+  z-index: 40;
+  pointer-events: none;
+}
+
+.page-base {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 3px 8px 8px 3px;
+  background: #fdfcf7;
+}
+
+.page-img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+  pointer-events: none;
+  background: #fdfcf7;
+}
+
+/* Shadow cast by the turning sheet onto the page underneath */
+.under-shadow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.58) 0%,
+    rgba(0, 0, 0, 0.24) 45%,
+    rgba(0, 0, 0, 0.04) 100%
+  );
+  z-index: 10;
+}
+
+/* 3D Flipping Sheet */
+.sheets-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  z-index: 50;
+}
+
+.flip-sheet {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.sheet-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  background: #fdfcf7;
+}
+
+.sheet-face.front {
+  border-radius: 3px 8px 8px 3px;
+}
+
+.sheet-face.back {
+  transform: rotateY(180deg);
+  border-radius: 8px 3px 3px 8px;
+  background: linear-gradient(135deg, #f3efe6 0%, #e5dfd2 55%, #d6cfc0 100%);
+}
+
+.sheet-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+  pointer-events: none;
+}
+
+.sheet-face.back img {
+  opacity: 0.12;
+  filter: blur(0.6px);
+  transform: scaleX(-1);
+}
+
+.sheet-lighting {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 5;
+}
+
+.sheet-face.front .sheet-lighting {
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.52) 0%,
+    rgba(0, 0, 0, 0.14) 36%,
+    rgba(255, 255, 255, 0.22) 78%,
+    rgba(0, 0, 0, 0.22) 100%
+  );
+}
+
+.sheet-face.back .sheet-lighting {
+  background: linear-gradient(
+    to left,
+    rgba(0, 0, 0, 0.45) 0%,
+    rgba(0, 0, 0, 0.12) 45%,
+    rgba(255, 255, 255, 0.18) 85%,
+    rgba(0, 0, 0, 0.18) 100%
+  );
+}

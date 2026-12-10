@@ -1,0 +1,16 @@
+{
+  "name": "sach-dien-tu-cam-nang-cong-dan-so",
+  "version": "1.0.0",
+  "description": "Website Sách Điện Tử 3D độc lập — Cẩm Nang Công Dân Số (45 trang)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "ebook",
+    "flipbook",
+    "cybersecurity",
+    "vietnam"
+  ],
+  "license": "ISC"
+}
